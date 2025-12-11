@@ -1,9 +1,11 @@
 # conda create -n py311 python=3.11
 # conda activate py311
 # pip install pydub librosa soundfile numpy scipy
+# pip install matplotlib
 # conda install -c conda-forge ffmpeg
 
 # ffmpeg -i uspsa.mp4 -ac 1 -ar 44100 uspsa.wav
+# python timer.py
 
 import librosa
 import numpy as np
@@ -54,7 +56,8 @@ delta_times = np.diff(shot_times, prepend=shot_times[0])  # first delta = 0
 # ----------------------------
 print("Detected Shots:")
 for i, t in enumerate(shot_times):
-    print(f"{t:.3f} sec  (Δ={delta_times[i]:.3f} sec)")
+    # print(f"{t:.3f} sec  (Δ={delta_times[i]:.3f} sec)")
+    print(f"{t:.6f}")
 
 # ----------------------------
 # VISUALIZE
@@ -72,7 +75,7 @@ for i, peak in enumerate(all_peaks):
         plt.text(times[peak], rms[peak]+0.005, f"{delta_times[i]:.2f}s", 
                  ha='center', color='blue', fontsize=9)
 
-plt.title("Top 13 Gunshot Detection with Shift Time (Time from last shoot to current shoot)")
+plt.title("Gunshot Detection with Shift Time (Time from last shoot to current shoot)")
 plt.xlabel("Time (sec)")
 plt.ylabel("RMS Energy")
 plt.legend()
